@@ -1,0 +1,53 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="admindashboard.master.cs" Inherits="FarmIQ.admindashboard" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>FarmIQ Admin Dashboard</title>
+    <link rel="stylesheet" href="assets/css/admindashboard.css" />
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+     <link rel="stylesheet" href="assets/css/fontawesome.min.css" />
+     <link rel="stylesheet" href="assets/css/fontawesome.css" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="admin-wrapper">
+            <div class="sidebar">
+                <div class="logo-area">
+                    <h3><i class="fas fa-seedling"></i>FarmIQ Admin Dashboard</h3>
+                </div>
+                <nav class="nav-links">
+                    <ul>
+                        <li><a href="Dashboard.aspx"><i class="fas fa-tachometer-alt"></i> Dashboard </a></li>
+                        <li><a href="Plantsmanage.aspx"><i class="fas fa-leaf"></i> အပင်စီမံခန့်ခွဲမှု</a></li>
+                        <li><a href="BookManagement.aspx"><i class="fas fa-book"></i> စာအုပ်စီမံခန့်ခွဲမှု</a></li>
+                        <li><a href="VideoManagement.aspx"><i class="fas fa-video"></i> ဗီဒီယိုစီမံခန့်ခွဲမှု</a></li>
+                        <li><a href="DiseaseManagement.aspx"><i class="fas fa-briefcase-medical"></i> ရောဂါစီမံခန့်ခွဲမှု</a></li>                        <li><a href="UserManagement.aspx"><i class="fas fa-users"></i> အသုံးပြုသူစီမံခန့်ခွဲမှု</a></li>
+                        <li><a href="AdminChat.aspx"><i class="fas fa-comments"></i> Chat with Users</a></li>
+                        <li><a href="GalleryManagement.aspx"><i class="fas fa-images"></i> အပင်ပြခန်းစီမံခန့်ခွဲမှု</a></li>
+                        <%--<li><a href="Settings.aspx"><i class="fas fa-cogs"></i> ဆက်တင်နှင့်ပြင်ဆင်မှု</a></li>--%>
+                        <li><a href="logout.aspx"><i class="fas fa-sign-out-alt"></i> Logout ထွက်ရန်</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="main-content">
+                <header class="admin-header">
+                    <h2><asp:ContentPlaceHolder ID="PageTitle" runat="server" /></h2>
+                    <div class="admin-profile">
+                        <span><i class="fas fa-user-circle"></i>   Welcome, 
+                            <% if (Session["Username"] != null) { %>
+                                <%= Session["Username"] %>
+                            <% } %>!
+                        </span>
+                    </div>
+                    </header>
+                <main role="main" class="container-fluid">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </main>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
